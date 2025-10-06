@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prmanik Sonar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f5f1;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header Section */
+    header {
+      background:  #800000;
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Back Button */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #ffffff;
+      color: #800000;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #f8f8f8;
+      color: #0a0a0a;
+      transform: translateX(-3px);
+    }
+
+    /* Card Layout */
+    .container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  align-items: stretch; /* 🟡 makes all cards equal height */
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* keeps content aligned at top */
+  height: 100%; /* 🟡 ensures all cards stretch equally */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+
+    .card h2 {
+      color: #800000;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: #800000;
+      border-radius: 4px;
+    }
+
+    .card ul {
+      list-style: disc;
+      margin-left: 20px;
+      margin-top: 5px;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+   
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+
+    /* ================= FLOAT ICONS ================= */
+.whatsapp-float, .phone-float {
+  position: fixed;
+  right: 20px;
+  z-index: 100;
+  background: transparent;
+  transition: transform 0.3s ease;
+}
+.whatsapp-float img, .phone-float img {
+  width: 40px; height: 40px;
+}
+.phone-float { bottom: 75px; }
+.whatsapp-float { bottom: 20px; }
+.whatsapp-float::after, .phone-float::after {
+  content: attr(title);
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.whatsapp-float:hover, .phone-float:hover { transform: scale(1.05); }
+.whatsapp-float:hover::after, .phone-float:hover::after { opacity: 1; }
+
+    /* ================= FOOTER ================= */
+/*Footer code */
+   .footer {
+  background: #800000; /* maroon */
+  color: #fff;
+  padding: 40px 20px 20px;
+      font-family: 'Roboto', sans-serif;
+
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-bottom: 2px solid #b8860b;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin: 8px 0;
+}
+
+.footer-column ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #fff;
+}
+
+.footer-logo {
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+.footer-about {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.footer-contact {
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.footer-social a {
+  margin-right: 10px;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #b8860b;
+}
+
+.qr-code {
+  width: 200px;
+  border-radius: 6px;
+}
+
+.shop-image {
+  width: 100%;
+  margin-top: 2px;
+  border-radius: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid white;
+  padding-top: 15px;
+  font-size: 14px;
+}
+
+/* ✅ Responsive for Tablet */
+@media (max-width: 992px) {
+  .footer-container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    flex: 1 1 45%; /* two columns per row */
+  }
+
+  .footer-column h4 {
+    border: none;
+  }
+
+  .qr-code,
+  .shop-image {
+    margin: 10px auto;
+    display: block;
+  }
+}
+
+/* ✅ Responsive for Mobile */
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-column {
+    flex: 1 1 100%;
+    margin-bottom: 20px;
+  }
+
+  .footer-social {
+    margin-top: 10px;
+  }
+
+  .footer-column h4 {
+    border: none;
+  }
+
+  .qr-code,
+  .shop-image {
+    margin: 10px auto;
+    display: block;
+    max-width: 80%;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+   <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <h1>Terms of Use</h1>
+    <p>Your trust is our priority — please read our terms carefully</p>
+  </header>
+
+  <main class="container">
+
+     <!-- Card 4 -->
+    <div class="card">
+      <h2>Terms of Use</h2>
+      <ul>
+        <li>Gold rate applicable will be as per the date of purchase/order.</li>
+        <li>Due to environmental changes, minor weight differences (±0.010 gms) may occur.</li>
+        <li>Exchange or buyback will be as per prevailing store policies, after deduction of wastage/making charges.</li>
+      </ul>
+    </div>
+  </main>
+
+   <!-- Floating WhatsApp & Phone -->
+  <a href="https://wa.me/919999999999?text=Hello%2C%20I%20have%20an%20inquiry%20about%20your%20jewellery%20collection." class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp Icon"/>
+  </a>
+  <a href="tel:+919999999999" class="phone-float" title="Call Us">
+    <img src="https://img.icons8.com/color/48/000000/phone.png" alt="Phone Icon"/>
+  </a>
+  
+     <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        
+        <p class="footer-about"> Shop Time</p>
+        <ul class="footer-contact">
+          <li>🕒 4:00 am to 8:00 pm</li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/16SXavGQU3/"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/p/DODbG8JiL75/?igsh=YmcxNjFtNWJiZmg0"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Our Service</h4>
+        <ul>
+          <li><a href="privacypolicy.html">Privacy Policy</a></li>
+  <li><a href="termsuse.html">Terms of Use</a></li>
+  <li><a href="shippingpolicy.html">Shipping Policy</a></li>
+  <li><a href="returnrefund.html">Return & Refund</a></li>
+
+
+</ul>
+      </div>
+      <div class="footer-column">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="blog.html">Latest News</a></li>
+          <li><a href="#">FAQ HUID</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Location</h4>
+        <p>📍 Near World-famous Sadashiv Peth,<br>Shedge Aali,<br> Pune – 411030</p>
+        <p>📞 +91 9579370803</p>
+        
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Pramanik Sonar | All Rights Reserved</p>
+    </div>
+  </footer>
+  
+</body>
+</html>
